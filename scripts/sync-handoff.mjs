@@ -17,6 +17,14 @@ const manifest = readReleaseManifest();
 const checkOnly = process.argv.includes("--check");
 
 /**
+ * @param {string | null} value
+ * @returns {string | null}
+ */
+function normalizeText(value) {
+  return value === null ? null : value.replace(/\r\n/g, "\n");
+}
+
+/**
  * @typedef {{ source: string; destination: string }} SyncItem
  */
 
@@ -44,7 +52,7 @@ for (const item of syncItems) {
     : null;
 
   if (checkOnly) {
-    if (destinationContents !== sourceContents) {
+    if (normalizeText(destinationContents) !== normalizeText(sourceContents)) {
       throw new Error(`Handoff file is out of sync: ${destinationPath}`);
     }
   } else if (destinationContents !== sourceContents) {
@@ -59,7 +67,7 @@ const currentConfig = fileExists(sanitizedConfigPath)
   : null;
 
 if (checkOnly) {
-  if (currentConfig !== sanitizedConfig) {
+  if (normalizeText(currentConfig) !== normalizeText(sanitizedConfig)) {
     throw new Error(`Handoff file is out of sync: ${sanitizedConfigPath}`);
   }
 } else {
@@ -73,7 +81,7 @@ const currentCfmail = fileExists(sanitizedCfmailPath)
   : null;
 
 if (checkOnly) {
-  if (currentCfmail !== sanitizedCfmail) {
+  if (normalizeText(currentCfmail) !== normalizeText(sanitizedCfmail)) {
     throw new Error(`Handoff file is out of sync: ${sanitizedCfmailPath}`);
   }
 } else {
