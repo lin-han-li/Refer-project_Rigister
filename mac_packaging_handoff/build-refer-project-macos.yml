@@ -1,0 +1,55 @@
+name: Build Refer Project macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tooling
+        run: npm ci
+
+      - name: Install Python build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build unified macOS app
+        run: |
+          npm run verify:desktop
+          npm run dist:mac
+
+      - name: Upload macOS folder artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NCS_Register_macOS_folder
+          path: artifacts/macos/NCS_Register_macOS
+          if-no-files-found: error
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NCS_Register_macOS_dmg
+          path: artifacts/macos/*.dmg
+          if-no-files-found: error

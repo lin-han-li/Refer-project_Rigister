@@ -1,0 +1,59 @@
+{
+  "name": "ncs-register-desktop-release",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-platform desktop release tooling for the NCS Register PyInstaller project.",
+  "productName": "NCS Register",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lin-han-li/Refer-project_Rigister.git"
+  },
+  "homepage": "https://github.com/lin-han-li/Refer-project_Rigister",
+  "bugs": {
+    "url": "https://github.com/lin-han-li/Refer-project_Rigister/issues"
+  },
+  "author": {
+    "name": "lin-han-li",
+    "email": "1526595636@qq.com"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "desktopRelease": {
+    "appId": "com.linhanli.ncsregister",
+    "publisher": "lin-han-li",
+    "executableName": "NCS_Register",
+    "installerBaseName": "NCS_Register_Setup",
+    "runtimeEnvVar": "NCS_REGISTER_RUNTIME_DIR",
+    "linux": {
+      "packageName": "ncs-register",
+      "maintainer": "lin-han-li <1526595636@qq.com>",
+      "section": "utils",
+      "priority": "optional"
+    },
+    "mac": {
+      "dmgVolumeName": "NCS Register"
+    }
+  },
+  "scripts": {
+    "build:helper": "node ./scripts/build-server-binary.mjs",
+    "check:package-inputs": "node ./scripts/check-package-inputs.mjs",
+    "check:syntax": "node ./scripts/check-syntax.mjs",
+    "check:web-syntax": "node ./scripts/check-web-syntax.mjs",
+    "check:workflow": "node ./scripts/check-workflow.mjs",
+    "dist:win": "node ./scripts/build-desktop.mjs --target win",
+    "dist:linux": "node ./scripts/build-desktop.mjs --target linux",
+    "dist:mac": "node ./scripts/build-desktop.mjs --target mac",
+    "release:cross-platform": "powershell -ExecutionPolicy Bypass -File ./scripts/release-cross-platform.ps1",
+    "smoke:desktop": "python ./scripts/smoke_desktop.py",
+    "sync:handoff": "node ./scripts/sync-handoff.mjs",
+    "sync:handoff:check": "node ./scripts/sync-handoff.mjs --check",
+    "typecheck:scripts": "npx tsc -p ./tsconfig.scripts.json",
+    "verify:desktop": "node ./scripts/verify-desktop.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "typescript": "^5.9.3",
+    "yaml": "^2.8.1"
+  }
+}
