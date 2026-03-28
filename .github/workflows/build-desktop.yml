@@ -20,15 +20,12 @@ jobs:
           - os: windows-latest
             target: win
             artifact_dir: artifacts/windows
-            shell: pwsh
           - os: ubuntu-latest
             target: linux
             artifact_dir: artifacts/linux
-            shell: bash
           - os: macos-latest
             target: mac
             artifact_dir: artifacts/macos
-            shell: bash
 
     steps:
       - name: Checkout
@@ -62,21 +59,17 @@ jobs:
         run: choco install innosetup --no-progress -y
 
       - name: Install Node.js dependencies
-        shell: ${{ matrix.shell }}
         run: npm ci
 
       - name: Install Python build dependencies
-        shell: ${{ matrix.shell }}
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
 
       - name: Verify desktop release pipeline
-        shell: ${{ matrix.shell }}
         run: npm run verify:desktop
 
       - name: Build platform package
-        shell: ${{ matrix.shell }}
         run: npm run dist:${{ matrix.target }}
 
       - name: Upload build artifacts

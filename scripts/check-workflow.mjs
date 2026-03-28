@@ -43,6 +43,10 @@ if (!String(workflowText).includes("path: ${{ matrix.artifact_dir }}")) {
   throw new Error("Workflow artifact upload path should point at ${{ matrix.artifact_dir }} from the dedicated repo root.");
 }
 
+if (/\bshell:\s*\$\{\{/.test(workflowText)) {
+  throw new Error("Workflow shell values must be static. GitHub Actions does not support expressions such as shell: ${{ matrix.shell }}.");
+}
+
 if (!String(workflowText).includes("softprops/action-gh-release")) {
   throw new Error("Workflow must publish release assets with softprops/action-gh-release.");
 }
