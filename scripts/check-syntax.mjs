@@ -86,7 +86,9 @@ for (const nodePath of buckets.node) {
   runCommand("node", ["--check", nodePath]);
 }
 
-if (buckets.shell.length > 0 && hasCommand("bash")) {
+if (buckets.shell.length > 0 && process.platform === "win32") {
+  console.log("[check:syntax] Shell syntax checks are skipped on Windows hosts. Linux/macOS runners validate .sh files natively.");
+} else if (buckets.shell.length > 0 && hasCommand("bash")) {
   for (const shellPath of buckets.shell) {
     runCommand("bash", ["-n", shellPath]);
   }

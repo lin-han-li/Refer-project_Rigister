@@ -1,6 +1,6 @@
 {
   "name": "ncs-register-desktop-release",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Cross-platform desktop release tooling for the NCS Register PyInstaller project.",
   "productName": "NCS Register",

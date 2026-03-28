@@ -51,4 +51,8 @@ if (!String(workflowText).includes("softprops/action-gh-release")) {
   throw new Error("Workflow must publish release assets with softprops/action-gh-release.");
 }
 
+if (!String(workflowText).includes("actions/setup-go")) {
+  throw new Error("Workflow must install Go before building Linux packages so nfpm can be installed reproducibly.");
+}
+
 console.log("[check:workflow] GitHub Actions workflow structure and artifact paths look valid.");
